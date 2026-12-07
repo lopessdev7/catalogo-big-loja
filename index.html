@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Big Loja — Catálogo Digital | Guanambi-BA</title>
+    <meta name="description" content="Catálogo digital de demonstração da Big Loja, Guanambi-BA. A loja que tem tudo para você! Moda, Calçados, Tecidos, Eletros e Cama/Mesa/Banho. Crediário próprio e facilitado." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f6f3ef;
+        --surface:#ffffff;
+        --surface-2:#efe9e1;
+        --ink:#161313;
+        --ink-2:#3d3838;
+        --muted:#716a67;
+        --line:#e3ddd6;
+        --black:#121212;
+        --red:#e30613;
+        --red-dark:#b8000e;
+        --red-soft:#fff0f0;
+        --yellow:#ffc400;
+        --yellow-soft:#fff6d6;
+        --wa:#128c4a;
+        --wa-dark:#0b6e39;
+        --shadow:0 8px 28px rgba(22,10,10,.08);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#131111;
+          --surface:#1d1a1a;
+          --surface-2:#272222;
+          --ink:#faf6f2;
+          --ink-2:#e8e0da;
+          --muted:#b8aca6;
+          --line:#342e2e;
+          --red-soft:#2e1416;
+          --yellow-soft:#2e270f;
+          --shadow:0 10px 30px rgba(0,0,0,.5);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+      a{color:inherit}
+      button{font-family:inherit;cursor:pointer}
+      :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+      /* Demo banner */
+      .demo-banner{background:var(--black);color:#fff;text-align:center;padding:10px 16px;font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.5}
+      .demo-banner span{color:#ffc9cc;font-weight:600;letter-spacing:.03em;text-transform:none}
+      .demo-banner b{color:var(--yellow)}
+
+      /* Header */
+      .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);border-bottom:3px solid var(--red)}
+      .topbar-in{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+      .brand{display:flex;align-items:center;gap:12px;min-width:0}
+      .brand-mark{width:52px;height:52px;flex:0 0 52px;border-radius:10px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85;border:2px solid var(--black);box-shadow:3px 3px 0 var(--black)}
+      .brand-mark strong{font-family:"Archivo Narrow",sans-serif;font-size:1.15rem;letter-spacing:.02em}
+      .brand-mark small{font-size:.52rem;font-weight:800;letter-spacing:.18em}
+      .brand h1{font-size:1.45rem;line-height:1;margin:0;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+      .brand h1 span{color:var(--red)}
+      .brand p{margin:4px 0 0;font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .top-actions{display:flex;gap:8px;align-items:center}
+      .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap}
+      .btn svg{width:19px;height:19px;flex:0 0 19px}
+      .btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+      .btn-wa:hover{background:var(--wa-dark)}
+      .btn-ig{background:var(--black);color:#fff;border-color:var(--black)}
+      @media(max-width:640px){
+        .topbar-in{flex-wrap:wrap}
+        .brand{flex:1 1 100%}
+        .brand p{white-space:normal;line-height:1.4}
+        .top-actions{flex:1 1 100%}
+        .top-actions .btn{flex:1}
+        .hide-sm{display:none!important}
+      }
+
+      /* Hero — identidade Big Loja */
+      .hero{background:var(--red);color:#fff;overflow:hidden;position:relative}
+      .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:340px;height:340px;border-radius:50%;background:var(--yellow);opacity:.95}
+      .hero::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:8px;background:var(--black)}
+      .hero-in{max-width:1160px;margin:0 auto;padding:42px 20px 54px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative;z-index:1}
+      @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:30px}}
+      .hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--black);color:#fff;border-radius:999px;padding:8px 14px;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+      .hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block}
+      .hero h2{font-size:clamp(2.3rem,6vw,4rem);line-height:.92;letter-spacing:-.04em;margin:18px 0 14px;font-weight:900;text-transform:uppercase}
+      .hero h2 em{font-style:normal;color:var(--yellow);-webkit-text-stroke:1px rgba(0,0,0,.15)}
+      .hero p.lead{font-size:1.06rem;line-height:1.6;color:#ffe9ea;margin:0 0 10px;max-width:54ch;font-weight:500}
+      .hero p.sub{font-size:.95rem;line-height:1.5;color:#fff;margin:0 0 24px;font-weight:700}
+      .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+      .hero .btn{border-color:transparent}
+      .hero .btn-solid{background:#fff;color:#111;border-color:#fff}
+      .hero .btn-black{background:var(--black);color:#fff;border-color:var(--black)}
+      .hero .btn-wa{background:var(--wa);border-color:#0a5c30}
+      .hero-meta{display:flex;gap:0;flex-wrap:wrap;margin-top:28px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden}
+      .hero-meta div{flex:1 1 140px;padding:14px 16px;border-right:1px solid rgba(255,255,255,.18)}
+      .hero-meta div:last-child{border-right:0}
+      .hero-meta strong{display:block;font-size:1.05rem;line-height:1.1}
+      .hero-meta span{font-size:.78rem;color:#ffdfe1;font-weight:600;line-height:1.4;display:block;margin-top:4px}
+
+      .hero-card{background:#fff;color:#111;border-radius:20px;padding:22px;box-shadow:8px 8px 0 var(--black);border:2px solid var(--black);position:relative;z-index:1}
+      @media(prefers-color-scheme:dark){.hero-card{background:#fff;color:#111}}
+      .hero-card h3{margin:0 0 6px;font-size:1.05rem;letter-spacing:-.01em}
+      .hero-card p{margin:0;color:#555;font-size:.9rem;line-height:1.55}
+      .sector-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+      .sector-list span{display:flex;align-items:center;gap:8px;background:#f6f3ef;border:1px solid #e8e0d6;border-radius:999px;padding:9px 12px;font-size:.84rem;font-weight:800}
+      .sector-list span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);flex:0 0 9px}
+      .sector-list span:nth-child(2)::before{background:#111}
+      .sector-list span:nth-child(3)::before{background:var(--yellow);border:1px solid #d9a400}
+      .sector-list span:nth-child(4)::before{background:#128c4a}
+      .sector-list span:nth-child(5)::before{background:#7a3b12}
+      .crediario{margin-top:16px;background:var(--yellow);border:1.5px dashed #111;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.92rem;line-height:1.4}
+      .crediario small{display:block;font-weight:600;font-size:.82rem;color:#3d3200;margin-top:2px}
+
+      /* Sectors strip */
+      .strip{background:var(--black);color:#fff}
+      .strip-in{max-width:1160px;margin:0 auto;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.84rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+      .strip-in span{opacity:.95}
+      .strip-in i{color:var(--yellow);font-style:normal}
+
+      /* Toolbar */
+      .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+      .toolbar{padding:28px 0 6px}
+      .toolbar h3{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.02em;font-weight:900}
+      .toolbar h3 span{color:var(--red)}
+      .toolbar>p{margin:0;color:var(--muted);font-size:.96rem;line-height:1.6;max-width:72ch}
+      .toolbar>p strong{color:var(--ink)}
+      .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+      .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);font-weight:700;font-size:.92rem}
+      .chip[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+      .searchbar{display:flex;gap:8px;margin-bottom:6px}
+      .searchbar input{flex:1;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px;font-size:1rem;font-family:inherit;min-width:0}
+      .count{font-size:.85rem;color:var(--muted);font-weight:700;margin:10px 0 0}
+      .count b{color:var(--red)}
+
+      /* Grid */
+      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px 0 10px}
+      @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:560px){.grid{grid-template-columns:1fr}}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+      .card[hidden]{display:none}
+      /* Foto real do produto, vinda do post da loja no Instagram */
+      .card-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+      .card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      .card-photo.duo{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+      .card-photo.duo img{position:static}
+      .card-photo-tags{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;z-index:2}
+      .tag{background:rgba(12,10,10,.72);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+      .tag-real{background:var(--yellow);color:#111;border-color:var(--yellow)}
+      .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .card-body h4{margin:0;font-size:1.07rem;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+      .card-body p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+      .card-body .meta{font-size:.82rem;color:var(--ink-2);font-weight:700;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+      .card-body .meta .dot{width:4px;height:4px;border-radius:50%;background:var(--muted);display:inline-block}
+      .brand-pill{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+      .price{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+      .price>strong{font-size:.94rem;display:flex;align-items:center;gap:7px}
+      .price>strong::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wa);flex:0 0 8px}
+      .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      @media(max-width:380px){.card-actions{grid-template-columns:1fr}}
+      .btn-sm{min-height:48px;padding:0 12px;font-size:.9rem;border-radius:12px}
+      .btn-ig-outline{background:var(--surface);border:1.5px solid var(--ink);color:var(--ink)}
+      .btn-ig-outline:hover{background:var(--black);color:#fff}
+
+      .empty{display:none;text-align:center;padding:44px 20px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius);margin:10px 0 30px;background:var(--surface)}
+      .empty.show{display:block}
+      .empty strong{color:var(--ink);display:block;font-size:1.05rem;margin-bottom:6px}
+
+      /* Steps */
+      .steps{padding:38px 0 8px}
+      .steps h3{font-size:1.5rem;margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+      .steps>p{color:var(--muted);margin:0 0 20px;line-height:1.55}
+      .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      @media(max-width:760px){.steps-grid{grid-template-columns:1fr}}
+      .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+      .step b{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:1rem;margin-bottom:12px}
+      .step h4{margin:0 0 6px;font-size:1.02rem}
+      .step p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+
+      /* Final CTA */
+      .cta{margin:38px 0 0;background:var(--black);color:#fff;border-radius:24px;padding:36px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border-bottom:6px solid var(--red)}
+      @media(max-width:760px){.cta{grid-template-columns:1fr}}
+      .cta h3{margin:0 0 10px;font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.02em;line-height:1.1}
+      .cta h3 span{color:var(--yellow)}
+      .cta p{margin:0;color:#c6c6ce;line-height:1.6}
+      .cta-actions{display:flex;flex-direction:column;gap:10px}
+      .cta .btn{min-height:52px;font-size:1rem}
+      .cta .btn-ghost{background:transparent;color:#fff;border-color:#3a3a41}
+
+      /* Footer */
+      footer{margin-top:44px;border-top:1px solid var(--line);background:var(--surface)}
+      .foot{max-width:1160px;margin:0 auto;padding:28px 20px 96px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+      .foot strong{font-size:1rem}
+      .foot p{color:var(--muted);font-size:.88rem;line-height:1.6;margin:6px 0 0;max-width:56ch}
+      .foot a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);color:var(--red)}
+      .credit{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.6;max-width:360px;background:var(--yellow-soft)}
+      .credit strong{color:var(--ink)}
+
+      /* Floating WA */
+      .fab{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.28);text-decoration:none}
+      .fab svg{width:30px;height:30px}
+      .fab-label{position:fixed;right:86px;bottom:30px;z-index:50;background:var(--black);color:#fff;font-size:.8rem;font-weight:700;padding:8px 12px;border-radius:999px;pointer-events:none}
+      @media(max-width:560px){.fab-label{display:none}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+  </head>
+  <body>
+
+    <div class="demo-banner">Catálogo de demonstração &nbsp;•&nbsp; <span>Exemplo criado pela <b>RM Digital</b> para a Big Loja — na versão final entra o estoque completo da loja</span></div>
+
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><strong>BIG</strong><small>LOJA</small></div>
+          <div>
+            <h1>BIG <span>LOJA</span></h1>
+            <p>A loja que tem tudo para você! • Guanambi-BA</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-ig hide-sm" href="https://www.instagram.com/biglojagbi" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+            @biglojagbi
+          </a>
+          <a class="btn btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.15-8.1 4.47 0 8.1 3.63 8.1 8.1 0 4.48-3.63 8.12-8.1 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.51.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.84-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.64-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+            Pedir no WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-in">
+        <div>
+          <span class="hero-tag"><i></i> Guanambi — BA • Crediário próprio e facilitado</span>
+          <h2>A loja que tem <em>tudo</em> para você!</h2>
+          <p class="lead">Moda, calçados, tecidos, eletros e cama, mesa e banho — tudo num só lugar, agora organizado neste catálogo para pedir direto no WhatsApp.</p>
+          <p class="sub">Produtos reais divulgados no Instagram da loja. Sem preço aqui: você consulta na hora, com a equipe da Big Loja.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-solid" href="#produtos" style="min-height:52px;padding:0 24px">Ver produtos reais</a>
+            <a class="btn btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" style="min-height:52px;padding:0 24px">Fazer pedido no WhatsApp</a>
+            <a class="btn btn-black" href="https://www.instagram.com/biglojagbi" target="_blank" rel="noopener" style="min-height:52px;padding:0 24px">@biglojagbi no Instagram</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>11.790</strong><span>seguidores no Instagram @biglojagbi</span></div>
+            <div><strong>5 setores</strong><span>Moda • Calçados • Tecidos • Eletros • Cama/Mesa/Banho</span></div>
+            <div><strong>Crediário próprio</strong><span>e facilitado — consulte as condições na loja</span></div>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Setores da Big Loja">
+          <h3>Todos os setores da loja</h3>
+          <p>Do look completo ao enxoval da casa — o mesmo mix que você encontra na loja física em Guanambi, reunido aqui por setor.</p>
+          <div class="sector-list">
+            <span>Moda</span>
+            <span>Calçados</span>
+            <span>Tecidos</span>
+            <span>Eletros</span>
+            <span>Cama, Mesa e Banho</span>
+          </div>
+          <div class="crediario">Crediário próprio e facilitado<small>Parcele suas compras direto com a Big Loja. Consulte condições no WhatsApp oficial.</small></div>
+          <p style="margin-top:14px;font-size:.82rem;color:#777;line-height:1.5">Nesta demonstração, cada card traz a foto real do produto, tirada do post original da loja no Instagram, com link para conferir os detalhes.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip" aria-hidden="true"><div class="strip-in"><span>Moda</span><i>•</i><span>Calçados</span><i>•</i><span>Tecidos</span><i>•</i><span>Eletros</span><i>•</i><span>Cama, Mesa e Banho</span><i>•</i><span>Guanambi-BA</span></div></div>
+
+    <main class="wrap" id="produtos">
+      <div class="toolbar">
+        <h3>Produtos <span>reais da loja</span></h3>
+        <p>Seleção verificada no Instagram <strong>@biglojagbi</strong> em dezembro de 2026. Toque em <strong>“Ver no Instagram”</strong> para abrir o post original com a foto do produto, ou em <strong>“Pedir no WhatsApp”</strong> para consultar preço e disponibilidade no número oficial da loja.</p>
+        <div class="filters" role="group" aria-label="Filtrar por setor">
+          <button class="chip" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-filter="moda" aria-pressed="false">Moda</button>
+          <button class="chip" type="button" data-filter="calcados" aria-pressed="false">Calçados</button>
+          <button class="chip" type="button" data-filter="tecidos" aria-pressed="false">Tecidos</button>
+          <button class="chip" type="button" data-filter="eletros" aria-pressed="false">Eletros</button>
+          <button class="chip" type="button" data-filter="casa" aria-pressed="false">Cama, Mesa e Banho</button>
+        </div>
+        <div class="searchbar">
+          <input type="search" id="busca" placeholder="Buscar produto real… ex.: vestido, sandália, toalha, perfume" aria-label="Buscar produto" />
+        </div>
+        <p class="count" id="contador"><b>13</b> produtos reais</p>
+      </div>
+
+      <section class="grid" id="grid" aria-live="polite">
+
+        <!-- MODA -->
+        <article class="card" data-cat="moda" data-name="vestido ma che bella moda feminina">
+          <div class="card-photo">
+            <img src="assets/img01.jpg" alt="Foto real do vestido MA CHE BELLA divulgado pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Vestido — MA CHE BELLA</h4>
+            <p>Peça divulgada pela Big Loja no Instagram. Veja a foto, cores e detalhes no post original.</p>
+            <p class="meta"><span class="brand-pill">MA CHE BELLA</span><span class="dot"></span> 05/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/DgkfCH_SYJD/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20o%20Vestido%20MA%20CHE%20BELLA%20e%20quero%20consultar%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="saida maternidade fofinho bebe enxoval">
+          <div class="card-photo">
+            <img src="assets/img02.jpg" alt="Foto real da saída maternidade FOFINHO divulgada pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda • Bebê</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Saída maternidade — FOFINHO</h4>
+            <p>Saída maternidade da marca Fofinho, divulgada pela loja para o enxoval do bebê.</p>
+            <p class="meta"><span class="brand-pill">FOFINHO</span><span class="dot"></span> 03/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/Dgf9jBwPH1q/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20a%20Sa%C3%ADda%20Maternidade%20FOFINHO%20e%20quero%20consultar%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="blusa ombro tule secia calca miller moda feminina">
+          <div class="card-photo">
+            <img src="assets/img03.jpg" alt="Foto real do look com blusa SECIA e calça MILLER divulgado pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Blusa de ombro em tule SECIA + Calça MILLER</h4>
+            <p>Look completo divulgado pela loja: blusa de ombro em tule da Secia com calça Miller.</p>
+            <p class="meta"><span class="brand-pill">SECIA</span><span class="brand-pill">MILLER</span><span class="dot"></span> 03/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/DgfL1IaETYp/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20a%20Blusa%20SECIA%20e%20a%20Cal%C3%A7a%20MILLER%20e%20quero%20consultar%20pre%C3%A7o%20e%20tamanhos." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="miniaturas perfumes arabes perfume beleza">
+          <div class="card-photo">
+            <img src="assets/img04.jpg" alt="Foto real das miniaturas de perfumes árabes divulgadas pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda • Perfumaria</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Miniaturas de perfumes árabes</h4>
+            <p>Miniaturas de perfumes árabes divulgadas em reel pela Big Loja — opção para uso e para presente.</p>
+            <p class="meta"><span class="brand-pill">Perfumaria</span><span class="dot"></span> 01/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgabVJ0RaS1/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20as%20Miniaturas%20de%20Perfumes%20%C3%81rabes%20e%20quero%20consultar%20pre%C3%A7o%20e%20fragr%C3%A2ncias." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="oculos sport acessorio">
+          <div class="card-photo">
+            <img src="assets/img05.jpg" alt="Foto real dos óculos SPORT divulgados pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda • Acessórios</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Óculos — SPORT</h4>
+            <p>Óculos da marca Sport divulgados pela loja em reel no Instagram.</p>
+            <p class="meta"><span class="brand-pill">SPORT</span><span class="dot"></span> 30/11/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgXmMeOxT3q/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20os%20%C3%93culos%20SPORT%20e%20quero%20consultar%20pre%C3%A7o%20e%20modelos." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="malas viagem acessorio viajar">
+          <div class="card-photo">
+            <img src="assets/img06.jpg" alt="Foto real das malas de viagem divulgadas pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda • Viagem</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Malas de viagem</h4>
+            <p>Malas de viagem divulgadas pela Big Loja — veja tamanhos e modelos no reel original.</p>
+            <p class="meta"><span class="brand-pill">Viagem</span><span class="dot"></span> 27/11/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgPv_StxITN/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20as%20Malas%20de%20Viagem%20e%20quero%20consultar%20pre%C3%A7o%20e%20tamanhos." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="moda" data-name="presentes para ele relogios perfumes tenis masculino presente">
+          <div class="card-photo">
+            <img src="assets/img07.jpg" alt="Foto real das opções de presentes para ele — relógios, perfumes e tênis — divulgadas pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Moda • Presentes</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Presentes para ele: relógios, perfumes e tênis</h4>
+            <p>Seleção de presentes masculinos divulgada pela loja — relógios, perfumes e tênis em um só reel.</p>
+            <p class="meta"><span class="brand-pill">Masculino</span><span class="dot"></span> 04/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/Dgh5K_HxAqD/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20as%20op%C3%A7%C3%B5es%20de%20Presentes%20para%20Ele%20(rel%C3%B3gios%2C%20perfumes%20e%20t%C3%AAnis)%20e%20quero%20consultar%20pre%C3%A7os." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CALÇADOS -->
+        <article class="card" data-cat="calcados" data-name="sandalia isadora oliveira calcados feminina">
+          <div class="card-photo">
+            <img src="assets/img08.jpg" alt="Foto real da sandália ISADORA OLIVEIRA divulgada pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Calçados</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Sandália — ISADORA OLIVEIRA</h4>
+            <p>Sandália divulgada pela Big Loja no Instagram. Consulte cores e numerações no WhatsApp.</p>
+            <p class="meta"><span class="brand-pill">ISADORA OLIVEIRA</span><span class="dot"></span> 05/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/Dgken5NyHou/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20a%20Sand%C3%A1lia%20ISADORA%20OLIVEIRA%20e%20quero%20consultar%20pre%C3%A7o%20e%20numera%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="calcados" data-name="sapato social masculino colecao calcado social">
+          <div class="card-photo duo">
+            <img src="assets/img09.jpg" alt="Foto real da coleção de calçado social masculino divulgada pela Big Loja no Instagram" loading="lazy" />
+            <img src="assets/img10.jpg" alt="Foto real do sapato social masculino divulgada pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Calçados</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Coleção calçado social — Sapato social masculino</h4>
+            <p>Coleção de calçado social masculino divulgada pela loja em post e reel no Instagram.</p>
+            <p class="meta"><span class="brand-pill">Social masculino</span><span class="dot"></span> 02/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/Dgcr_-OEXYE/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20a%20Cole%C3%A7%C3%A3o%20de%20Sapato%20Social%20Masculino%20e%20quero%20consultar%20pre%C3%A7o%20e%20numera%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+              <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgdBc3kxrPg/" target="_blank" rel="noopener">Ver reel no Instagram</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ELETROS -->
+        <article class="card" data-cat="eletros" data-name="quadriciclo off-road brinquedo eletros 50kg">
+          <div class="card-photo">
+            <img src="assets/img11.jpg" alt="Foto real do quadriciclo off-road divulgado pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Eletros</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Quadriciclo off-road</h4>
+            <p>Quadriciclo off-road divulgado pela loja, com peso máximo suportado de 50kg.</p>
+            <p class="meta"><span class="brand-pill">Até 50kg</span><span class="dot"></span> 05/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/DgkXtXikfih/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20o%20Quadriciclo%20Off-Road%20(at%C3%A9%2050kg)%20e%20quero%20consultar%20pre%C3%A7o%20e%20disponibilidade." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CAMA, MESA E BANHO -->
+        <article class="card" data-cat="casa" data-name="toalhas banho cama mesa banho enxoval">
+          <div class="card-photo">
+            <img src="assets/img12.jpg" alt="Foto real das toalhas para banho divulgadas pela Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Cama, Mesa e Banho</span><span class="tag tag-real">Produto real</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Toalhas para banho</h4>
+            <p>Toalhas para banho divulgadas pela Big Loja — veja cores e kits no post original.</p>
+            <p class="meta"><span class="brand-pill">Banho</span><span class="dot"></span> 04/12/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/p/DgiFvYFkccc/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20as%20Toalhas%20para%20Banho%20e%20quero%20consultar%20pre%C3%A7o%20e%20cores." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="casa" data-name="colchoes oferta black cama colchao">
+          <div class="card-photo">
+            <img src="assets/img13.jpg" alt="Foto real do setor de cama, mesa e banho no reel Black da Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Cama, Mesa e Banho</span><span class="tag tag-real">Oferta Black</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Colchões em oferta — Black</h4>
+            <p>Colchões em oferta divulgados no reel Black da loja, junto com cama, mesa e banho.</p>
+            <p class="meta"><span class="brand-pill">Black</span><span class="dot"></span> 27/11/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgQvxOEye_l/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20os%20Colch%C3%B5es%20em%20Oferta%20da%20Black%20e%20quero%20consultar%20pre%C3%A7o%20e%20tamanhos." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TECIDOS -->
+        <article class="card" data-cat="tecidos" data-name="tecidos black metro tecido costura">
+          <div class="card-photo">
+            <img src="assets/img14.jpg" alt="Foto real dos rolos de tecido no reel Black da Big Loja no Instagram" loading="lazy" />
+            <div class="card-photo-tags"><span class="tag">Tecidos</span><span class="tag tag-real">Oferta Black</span></div>
+          </div>
+          <div class="card-body">
+            <h4>Tecidos — seleção Black</h4>
+            <p>Tecidos divulgados no reel Black da Big Loja. Consulte tipos, cores e valor por metro no WhatsApp.</p>
+            <p class="meta"><span class="brand-pill">Por metro</span><span class="dot"></span> 27/11/2026</p>
+            <div class="price">
+              <strong>Consultar preço no WhatsApp</strong>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-ig-outline" href="https://www.instagram.com/reel/DgQvxOEye_l/" target="_blank" rel="noopener">Ver no Instagram</a>
+                <a class="btn btn-sm btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vi%20no%20cat%C3%A1logo%20os%20Tecidos%20da%20Black%20e%20quero%20consultar%20pre%C3%A7o%20por%20metro%20e%20cores." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="empty" id="vazio">
+        <strong>Nada encontrado por aqui</strong>
+        Tente outro termo ou toque num setor acima. Se preferir, chama no WhatsApp oficial da loja e pergunta direto.
+      </div>
+
+      <section class="steps">
+        <h3>Como pedir</h3>
+        <p>Do catálogo direto para o WhatsApp oficial da Big Loja — sem cadastro.</p>
+        <div class="steps-grid">
+          <div class="step"><b>1</b><h4>Encontra o produto real</h4><p>Navega por Moda, Calçados, Tecidos, Eletros ou Cama, Mesa e Banho, ou busca pelo nome e pela marca.</p></div>
+          <div class="step"><b>2</b><h4>Vê a foto no Instagram</h4><p>Cada card abre o post original da loja com a foto real do produto, para conferir cor, modelo e detalhes.</p></div>
+          <div class="step"><b>3</b><h4>Pede no WhatsApp oficial</h4><p>O botão abre o WhatsApp (77) 3191-0017 com a mensagem já preenchida com o nome do produto. É só enviar e consultar preço, tamanho e crediário.</p></div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div>
+          <h3>Não achou o que procurava? <span>A Big Loja tem muito mais na loja.</span></h3>
+          <p>Este catálogo traz uma seleção dos produtos reais divulgados no Instagram. Na versão final entram as fotos oficiais e o estoque completo. Fala com a loja no WhatsApp oficial e pergunta pelo setor que você precisa.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-wa" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener">Chamar no WhatsApp oficial</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/biglojagbi" target="_blank" rel="noopener">Ver o Instagram @biglojagbi</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <div>
+          <strong>Big Loja — A loja que tem tudo para você!</strong>
+          <p>Moda • Calçados • Tecidos • Eletros • Cama, Mesa e Banho — Guanambi/BA<br />Instagram <a href="https://www.instagram.com/biglojagbi" target="_blank" rel="noopener">@biglojagbi</a> • 11.790 seguidores • WhatsApp oficial (77) 3191-0017<br />Crediário próprio e facilitado — consulte condições na loja. Preços e disponibilidade: consultar no WhatsApp.</p>
+        </div>
+        <div class="credit">
+          <strong>Catálogo de demonstração — RM Digital</strong><br />
+          Exemplo criado pela <strong>RM Digital</strong> para apresentar à Big Loja. Os produtos acima são reais e foram verificados nos posts do Instagram da loja (links em cada card). Nenhum preço foi inventado — todos são “Consultar preço no WhatsApp”. Na versão final entra o estoque completo da loja.
+        </div>
+      </div>
+    </footer>
+
+    <span class="fab-label">Pedir no WhatsApp oficial</span>
+    <a class="fab" href="https://wa.me/557731910017?text=Ol%C3%A1%2C%20Big%20Loja!%20Vim%20pelo%20cat%C3%A1logo%20digital%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp oficial da Big Loja">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.15-8.1 4.47 0 8.1 3.63 8.1 8.1 0 4.48-3.63 8.12-8.1 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.97-.14.18-.29.2-.53.08-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.51.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.84-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.44-.59 1.64-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+    </a>
+
+    <script>
+      (function(){
+        var chips = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var busca = document.getElementById('busca');
+        var contador = document.getElementById('contador');
+        var vazio = document.getElementById('vazio');
+        var filtroAtual = 'todos';
+        function normalizar(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+        function aplicar(){
+          var termo = normalizar(busca.value.trim());
+          var visiveis = 0;
+          cards.forEach(function(card){
+            var bateCat = filtroAtual === 'todos' || card.getAttribute('data-cat') === filtroAtual;
+            var bateBusca = !termo || normalizar(card.getAttribute('data-name') + ' ' + card.querySelector('h4').textContent).indexOf(termo) !== -1;
+            var mostra = bateCat && bateBusca;
+            card.hidden = !mostra;
+            if (mostra) visiveis++;
+          });
+          contador.innerHTML = '<b>' + visiveis + '</b> ' + (visiveis === 1 ? 'produto real' : 'produtos reais');
+          vazio.classList.toggle('show', visiveis === 0);
+        }
+        chips.forEach(function(chip){
+          chip.addEventListener('click', function(){
+            chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+            chip.setAttribute('aria-pressed','true');
+            filtroAtual = chip.getAttribute('data-filter');
+            aplicar();
+          });
+        });
+        busca.addEventListener('input', aplicar);
+      })();
+    </script>
+  </body>
+</html>
